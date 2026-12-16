@@ -1,18 +1,18 @@
 {
   "sizes": {
-    "📦 CORE - Main Export": 1925,
-    "📦 CORE - Validate": 967,
-    "📦 CORE - Format": 740,
-    "📦 CORE - Clean": 217,
-    "📦 CORE - Barcode": 587,
-    "📦 CORE - Business": 686,
-    "📦 CORE - Errors": 958,
-    "🧩 ZOD - Adapter (Isolated)": 553
+    "📦 CORE - Main Export": 2113,
+    "📦 CORE - Validate": 1031,
+    "📦 CORE - Format": 796,
+    "📦 CORE - Clean": 249,
+    "📦 CORE - Barcode": 638,
+    "📦 CORE - Business": 742,
+    "📦 CORE - Errors": 982,
+    "🧩 ZOD - Adapter (Isolated)": 483
   },
   "_meta": {
-    "updatedAt": "2026-05-04T21:46:47.194Z",
-    "commitSha": "d747696f6b1ef23ae6727d2c6db197dbbe73dd46",
+    "updatedAt": "2026-12-16T14:35:47.862Z",
+    "commitSha": "76c6af26136f53b42c4f30a96fe13e35a11812c5",
     "actor": "matcastaneda",
-    "runId": "25345280566"
+    "runId": "49821464753"
   }
 }
