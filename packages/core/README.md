@@ -67,10 +67,10 @@ import {
 } from "@rut-toolkit/core";
 
 cleanRut(" 12.345.678 - 5 "); // "123456785"
-toCompactRut("12.345.678-5");  // "12345678-5"
-fromCompactRut("12345678-5");  // "12.345.678-5"
+toCompactRut("12.345.678-5"); // "12345678-5"
+fromCompactRut("12345678-5"); // "12.345.678-5"
 
-formatRut("123456785", { withDots: true, withHyphen: true });   // "12.345.678-5"
+formatRut("123456785", { withDots: true, withHyphen: true }); // "12.345.678-5"
 formatRut("123456785", { withDots: false, withHyphen: false }); // "123456785"
 ```
 
@@ -79,8 +79,8 @@ formatRut("123456785", { withDots: false, withHyphen: false }); // "123456785"
 ```ts
 import { maskRut } from "@rut-toolkit/core";
 
-maskRut("12.345.678-5");                              // "12.***.***-5"
-maskRut("12.345.678-5", { maskChar: "•" });           // "12.•••.•••-5"
+maskRut("12.345.678-5"); // "12.***.***-5"
+maskRut("12.345.678-5", { maskChar: "•" }); // "12.•••.•••-5"
 maskRut("12.345.678-5", { pattern: "XX.XXX.XXX-*" }); // "12.345.678-*"
 ```
 
@@ -94,8 +94,8 @@ import {
   ensureCompanyRut,
 } from "@rut-toolkit/core";
 
-isCompanyRut("76.123.456-7");   // true  (50M–99M range)
-isPersonRut("12.345.678-5");    // true  (below 50M)
+isCompanyRut("76.123.456-7"); // true  (50M–99M range)
+isPersonRut("12.345.678-5"); // true  (below 50M)
 isProvisionalRut("100200300-4"); // true  (100M+ IPE range)
 
 // Throws RutError "RUT_COMPANY_REQUIRED" if not a company RUT
@@ -112,9 +112,9 @@ try {
   toValidRut("12345678-0");
 } catch (err) {
   if (err instanceof RutError) {
-    err.code;            // "RUT_DV_MISMATCH"
-    err.meta.category;   // "validation"
-    err.meta.severity;   // "error"
+    err.code; // "RUT_DV_MISMATCH"
+    err.meta.category; // "validation"
+    err.meta.severity; // "error"
     err.meta.httpStatus; // 422
   }
 }
@@ -137,24 +137,24 @@ const raw =
 const scan = analyzeRutBarcode(raw);
 if (scan.ok) {
   console.log(scan.source); // "QR_FRONT" | "PDF417_REAR"
-  console.log(scan.rut);    // ValidRut
+  console.log(scan.rut); // ValidRut
 }
 ```
 
 ## 📦 Exports
 
-| Category | Functions | Description |
-| :--- | :--- | :--- |
-| **Validation** | `isRut`, `toValidRut`, `tryParseRut`, `calculateDv`, `verifyDv` | Type guard, branded parser, discriminated union, DV math. |
-| **Cleaning** | `cleanRut`, `splitRut`, `padRut` | Strip formatting, split body/DV, zero-pad. |
-| **Formatting** | `formatRut`, `buildRut`, `toCompactRut`, `fromCompactRut`, `toSiiRut` | Dots, hyphens, SII DTE format. |
-| **Masking** | `maskRut` | Pattern-based obfuscation for UI display. |
-| **Business** | `isCompanyRut`, `isPersonRut`, `isProvisionalRut`, `ensureCompanyRut`, `ensurePersonRut`, `ensureNotProvisionalRut` | Range classification and enforcement. |
-| **Suspicious** | `isPlaceholderRut`, `ensureRealRut` | Detect and reject known fake RUTs. |
-| **Barcode** | `analyzeRutBarcode`, `parseRutFromBarcode`, `isRegistroCivilQrUrl` | Chilean ID card scanner (QR and PDF417). |
-| **Errors** | `RutError` | Structured error class (main export). |
-| **Errors (subpath)** | `RUT_ERROR_META`, `RUT_ERROR_CODES`, `getRutErrorMessage`, `RUT_ERROR_MESSAGES` | Metadata registry, i18n messages — via `@rut-toolkit/core/errors`. |
-| **Types** | `ValidRut`, `FormattedRut`, `RutDv`, `RutParseResult`, `RutComponents`, `RutErrorCode`, `RutErrorMeta`, `RutErrorHttpStatus`, `BarcodeScanResult`, `BarcodeSource`, … | Branded types, barcode results, literals, and discriminated unions. |
+| Category             | Functions                                                                                                                                                             | Description                                                         |
+| :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------ |
+| **Validation**       | `isRut`, `toValidRut`, `tryParseRut`, `calculateDv`, `verifyDv`                                                                                                       | Type guard, branded parser, discriminated union, DV math.           |
+| **Cleaning**         | `cleanRut`, `splitRut`, `padRut`                                                                                                                                      | Strip formatting, split body/DV, zero-pad.                          |
+| **Formatting**       | `formatRut`, `buildRut`, `toCompactRut`, `fromCompactRut`, `toSiiRut`                                                                                                 | Dots, hyphens, SII DTE format.                                      |
+| **Masking**          | `maskRut`                                                                                                                                                             | Pattern-based obfuscation for UI display.                           |
+| **Business**         | `isCompanyRut`, `isPersonRut`, `isProvisionalRut`, `ensureCompanyRut`, `ensurePersonRut`, `ensureNotProvisionalRut`                                                   | Range classification and enforcement.                               |
+| **Suspicious**       | `isPlaceholderRut`, `ensureRealRut`                                                                                                                                   | Detect and reject known fake RUTs.                                  |
+| **Barcode**          | `analyzeRutBarcode`, `parseRutFromBarcode`, `isRegistroCivilQrUrl`                                                                                                    | Chilean ID card scanner (QR and PDF417).                            |
+| **Errors**           | `RutError`                                                                                                                                                            | Structured error class (main export).                               |
+| **Errors (subpath)** | `RUT_ERROR_META`, `RUT_ERROR_CODES`, `getRutErrorMessage`, `RUT_ERROR_MESSAGES`                                                                                       | Metadata registry, i18n messages — via `@rut-toolkit/core/errors`.  |
+| **Types**            | `ValidRut`, `FormattedRut`, `RutDv`, `RutParseResult`, `RutComponents`, `RutErrorCode`, `RutErrorMeta`, `RutErrorHttpStatus`, `BarcodeScanResult`, `BarcodeSource`, … | Branded types, barcode results, literals, and discriminated unions. |
 
 ## 🌲 Subpath Imports
 

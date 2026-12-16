@@ -4,21 +4,21 @@ on:
   pull_request:
     branches: ["*"]
     paths-ignore:
-      - '**/*.md'
-      - '.vscode/**'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/DISCUSSION_TEMPLATE/**'
-      - 'LICENSE'
-      - 'FUNDING.yml'
+      - "**/*.md"
+      - ".vscode/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/DISCUSSION_TEMPLATE/**"
+      - "LICENSE"
+      - "FUNDING.yml"
   push:
     branches: ["main"]
     paths-ignore:
-      - '**/*.md'
-      - '.vscode/**'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/DISCUSSION_TEMPLATE/**'
-      - 'LICENSE'
-      - 'FUNDING.yml'
+      - "**/*.md"
+      - ".vscode/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/DISCUSSION_TEMPLATE/**"
+      - "LICENSE"
+      - "FUNDING.yml"
   merge_group:
 
 concurrency:
@@ -36,9 +36,9 @@ jobs:
     name: 🧪 Run Tests & Size Check
     runs-on: ubuntu-latest
     permissions:
-      id-token: write 
-      contents: write 
-      pull-requests: write 
+      id-token: write
+      contents: write
+      pull-requests: write
     steps:
       - name: 📦 Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -48,12 +48,3 @@ jobs:
 
       - name: 📊 Run tests with coverage
         run: pnpm test:coverage
-
-      - name: 📈 Upload Codecov
-        if: ${{ !github.event.pull_request.head.repo.fork }}
-        uses: codecov/codecov-action@57e3a136b779b570ffcdbf80b3bdc90e7fab3de2 # v6.0.0
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: "**/coverage/lcov.info" 
-          slug: ${{ github.repository }}
-          fail_ci_if_error: true

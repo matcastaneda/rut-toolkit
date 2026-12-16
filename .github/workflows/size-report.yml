@@ -3,17 +3,17 @@ name: 📏 Size Limit Report
 on:
   pull_request:
     paths:
-      - 'packages/**'
-      - 'scripts/generate-size-report.js'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
+      - "packages/**"
+      - "scripts/generate-size-report.js"
+      - "package.json"
+      - "pnpm-lock.yaml"
   push:
     branches: ["main"]
     paths:
-      - 'packages/**'
-      - 'scripts/generate-size-report.js'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
+      - "packages/**"
+      - "scripts/generate-size-report.js"
+      - "package.json"
+      - "pnpm-lock.yaml"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -29,13 +29,13 @@ jobs:
     name: 📊 Check Bundle Size
     runs-on: ubuntu-latest
     permissions:
-      pull-requests: write 
+      pull-requests: write
     steps:
       - name: 📦 Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: 🔧 Setup Environment
-        uses: ./.github/actions/setup-environment 
+        uses: ./.github/actions/setup-environment
 
       - name: 📏 Generate Size Reports
         run: pnpm size:json

@@ -10,12 +10,12 @@ Thank you for your interest in contributing to `@rut-toolkit`! This guide explai
 
 This project is a monorepo managed by **pnpm workspaces** and **Turborepo**. We use **tsdown** for fast, single-format (ESM) bundling. Shared build and TypeScript settings live in internal config packages under `packages/config/`.
 
-| Directory | Purpose |
-|-----------|---------|
-| `packages/core/` | The main library: validation, formatting, cleaning, masking, barcode parsing, business rules, and errors. Zero runtime dependencies. Subpath exports (e.g. `validate`, `format`, `barcode`) are built as separate entry points. |
-| `packages/zod/` | **Zod v4** schema integrations depending on the core package. |
-| `packages/config/tsconfig/` | Shared `tsconfig` preset (`@rut-toolkit/tsconfig`). |
-| `packages/config/tsdown/` | Shared `tsdown` preset (`@rut-toolkit/tsdown`). |
+| Directory                   | Purpose                                                                                                                                                                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/core/`            | The main library: validation, formatting, cleaning, masking, barcode parsing, business rules, and errors. Zero runtime dependencies. Subpath exports (e.g. `validate`, `format`, `barcode`) are built as separate entry points. |
+| `packages/zod/`             | **Zod v4** schema integrations depending on the core package.                                                                                                                                                                   |
+| `packages/config/tsconfig/` | Shared `tsconfig` preset (`@rut-toolkit/tsconfig`).                                                                                                                                                                             |
+| `packages/config/tsdown/`   | Shared `tsdown` preset (`@rut-toolkit/tsdown`).                                                                                                                                                                                 |
 
 When adding a new feature, you will likely be working inside the `src/` directory of `packages/core` or `packages/zod`.
 
@@ -28,15 +28,19 @@ API documentation for users is published at [rut-toolkit.dev](https://rut-toolki
 **Before opening a Pull Request**, unless it is a **minor fix**, **an issue must exist and you must be assigned to it**.
 
 This ensures:
+
 - The change aligns with the library's API design goals.
 - We avoid duplicate work or rejected PRs due to scope creep.
 
 ### What counts as a "minor fix"?
+
 ✅ **Allowed without a prior issue:**
+
 - Fixing typos in documentation, JSDoc comments, or the README.
 - Formatting fixes or small type definition corrections.
 
 ❌ **Requires an issue & discussion:**
+
 - Adding a new validation rule or utility function.
 - Creating a new package (e.g., `@rut-toolkit/valibot`).
 - Changing the build system (`tsdown`, `turbo`) or CI/CD workflows.
@@ -55,17 +59,20 @@ We welcome the use of AI tools to assist with development. However, **all code m
 
 ## 💻 Development Environment Setup
 
-1. **Prerequisites:** [Node.js](https://nodejs.org/) **18+** (see `engines` in the root `package.json`). CI uses the version pinned in [`.node-version`](.node-version). [pnpm](https://pnpm.io/) **10+** (see `packageManager` in the root `package.json`).
+1. **Prerequisites:** [Node.js](https://nodejs.org/) **22+** (see `engines` in the root `package.json`). CI uses the version pinned in [`.node-version`](.node-version). [pnpm](https://pnpm.io/) **10+** (see `packageManager` in the root `package.json`).
 2. **Clone and install:**
+
    ```bash
    git clone https://github.com/matcastaneda/rut-toolkit.git
    cd rut-toolkit
    pnpm install
    ```
 3. **Run the initial build:**
+
    ```bash
    pnpm build
    ```
+
    > This ensures all cross-package dependencies (for example zod depending on core) are properly linked and compiled.
 
 ---

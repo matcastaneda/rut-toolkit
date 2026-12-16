@@ -40,7 +40,7 @@ jobs:
             // Safely extract title using optional chaining
             const title = context.payload.pull_request?.title || context.payload.issue?.title;
             const issueNumber = context.issue.number;
-            
+
             if (!title) {
               console.log('ℹ️ No title found, skipping...');
               return;

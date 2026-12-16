@@ -45,7 +45,7 @@ body:
       description: Optional. Links to API design inspirations, other libraries, or TypeScript playground examples.
       placeholder: |
         Add any other context or code snippets about the feature request here.
-        
+
   - type: markdown
     attributes:
       value: "---\n**Note:** See [CONTRIBUTING.md](https://github.com/matcastaneda/rut-toolkit/blob/main/CONTRIBUTING.md) — for code changes you'll need to be assigned to this issue before opening a PR."

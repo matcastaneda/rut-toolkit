@@ -49,15 +49,12 @@ describe("validate", () => {
     });
 
     describe("invalid bodies", () => {
-      it.each([
-        "",
-        "   ",
-        "12a34",
-        "K",
-        "12K34",
-      ])("%j -> empty string", (body) => {
-        expect(calculateDv(body)).toBe("");
-      });
+      it.each(["", "   ", "12a34", "K", "12K34"])(
+        "%j -> empty string",
+        (body) => {
+          expect(calculateDv(body)).toBe("");
+        },
+      );
     });
   });
 
@@ -90,14 +87,12 @@ describe("validate", () => {
 
   describe("isRut", () => {
     describe("valid", () => {
-      it.each([
-        "12.345.678-5",
-        "123456785",
-        VALID_NON_SUSPICIOUS,
-        "6-K",
-      ])("%j", (rut) => {
-        expect(isRut(rut)).toBe(true);
-      });
+      it.each(["12.345.678-5", "123456785", VALID_NON_SUSPICIOUS, "6-K"])(
+        "%j",
+        (rut) => {
+          expect(isRut(rut)).toBe(true);
+        },
+      );
     });
 
     describe("invalid", () => {
@@ -134,11 +129,12 @@ describe("validate", () => {
         );
       });
 
-      it.each(
-        PARSE_RUT_STRING_ERRORS,
-      )("code %s for input %j", (input, code) => {
-        expectToValidRutThrows(input, code);
-      });
+      it.each(PARSE_RUT_STRING_ERRORS)(
+        "code %s for input %j",
+        (input, code) => {
+          expectToValidRutThrows(input, code);
+        },
+      );
     });
   });
 

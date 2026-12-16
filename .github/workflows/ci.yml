@@ -4,28 +4,28 @@ on:
   pull_request:
     branches: ["*"]
     paths-ignore:
-      - '**/*.md'
-      - '.vscode/**'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/DISCUSSION_TEMPLATE/**'
-      - 'LICENSE'
-      - 'FUNDING.yml'
+      - "**/*.md"
+      - ".vscode/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/DISCUSSION_TEMPLATE/**"
+      - "LICENSE"
+      - "FUNDING.yml"
   push:
     branches: ["main"]
     paths-ignore:
-      - '**/*.md'
-      - '.vscode/**'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/DISCUSSION_TEMPLATE/**'
-      - 'LICENSE'
-      - 'FUNDING.yml'
+      - "**/*.md"
+      - ".vscode/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/DISCUSSION_TEMPLATE/**"
+      - "LICENSE"
+      - "FUNDING.yml"
   merge_group:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
-env: 
+env:
   TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
   TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
   FORCE_COLOR: 3
@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: 🔧 Setup Environment
-        uses: ./.github/actions/setup-environment 
+        uses: ./.github/actions/setup-environment
 
       - name: 🎨 Biome Check (Lint & Format)
         run: pnpm lint
@@ -59,7 +59,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: 🔧 Setup Environment
-        uses: ./.github/actions/setup-environment 
+        uses: ./.github/actions/setup-environment
 
       - name: 🔎 Typecheck
         run: pnpm typecheck
@@ -72,11 +72,11 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: 🔧 Setup Environment
-        uses: ./.github/actions/setup-environment 
+        uses: ./.github/actions/setup-environment
 
       - name: 🏗️ Build Packages
         run: pnpm build
-        
+
       - name: 🔬 Validate Exports (Publint)
         run: pnpm lint:packages
 

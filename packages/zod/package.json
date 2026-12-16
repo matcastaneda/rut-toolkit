@@ -45,7 +45,8 @@
     ".": {
       "dev-source": "./src/index.ts",
       "types": "./dist/index.d.mts",
-      "import": "./dist/index.mjs"
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
     }
   },
   "scripts": {
@@ -70,7 +71,7 @@
   },
   "peerDependencies": {
     "@rut-toolkit/core": ">=0.1.5",
-    "zod": "^4.0.0"
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=18"

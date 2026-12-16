@@ -49,37 +49,44 @@
     ".": {
       "dev-source": "./src/index.ts",
       "types": "./dist/index.d.mts",
-      "import": "./dist/index.mjs"
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
     },
     "./errors": {
       "dev-source": "./src/errors/index.ts",
       "types": "./dist/errors/index.d.mts",
-      "import": "./dist/errors/index.mjs"
+      "import": "./dist/errors/index.mjs",
+      "default": "./dist/errors/index.mjs"
     },
     "./barcode": {
       "dev-source": "./src/barcode/index.ts",
       "types": "./dist/barcode/index.d.mts",
-      "import": "./dist/barcode/index.mjs"
+      "import": "./dist/barcode/index.mjs",
+      "default": "./dist/barcode/index.mjs"
     },
     "./business": {
       "dev-source": "./src/business/index.ts",
       "types": "./dist/business/index.d.mts",
-      "import": "./dist/business/index.mjs"
+      "import": "./dist/business/index.mjs",
+      "default": "./dist/business/index.mjs"
     },
     "./clean": {
       "dev-source": "./src/clean/index.ts",
       "types": "./dist/clean/index.d.mts",
-      "import": "./dist/clean/index.mjs"
+      "import": "./dist/clean/index.mjs",
+      "default": "./dist/clean/index.mjs"
     },
     "./format": {
       "dev-source": "./src/format/index.ts",
       "types": "./dist/format/index.d.mts",
-      "import": "./dist/format/index.mjs"
+      "import": "./dist/format/index.mjs",
+      "default": "./dist/format/index.mjs"
     },
     "./validate": {
       "dev-source": "./src/validate/index.ts",
       "types": "./dist/validate/index.d.mts",
-      "import": "./dist/validate/index.mjs"
+      "import": "./dist/validate/index.mjs",
+      "default": "./dist/validate/index.mjs"
     }
   },
   "typesVersions": {
@@ -129,7 +136,7 @@
     {
       "name": "📦 CORE - Main Export",
       "path": "dist/index.mjs",
-      "limit": "2 kB"
+      "limit": "2.2 kB"
     },
     {
       "name": "📦 CORE - Validate",

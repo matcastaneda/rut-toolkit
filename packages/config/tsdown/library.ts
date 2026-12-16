@@ -11,8 +11,10 @@ export function libraryPreset(overrides: UserConfig = {}): UserConfig {
   const baseConfig = defineConfig({
     format: ["esm"],
     dts: {
-      build: true,
-      incremental: true,
+      tsc: {
+        build: true,
+        incremental: true,
+      },
     },
     clean: true,
     target: "es2022",

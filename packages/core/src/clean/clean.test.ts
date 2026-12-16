@@ -32,9 +32,12 @@ describe("clean", () => {
       it.each([
         ["06.543.210-K", "06543210K"],
         ["000123-4", "0001234"],
-      ])("preserves leading zeros with keepLeadingZeros: %j -> %j", (input, expected) => {
-        expect(cleanRut(input, { keepLeadingZeros: true })).toBe(expected);
-      });
+      ])(
+        "preserves leading zeros with keepLeadingZeros: %j -> %j",
+        (input, expected) => {
+          expect(cleanRut(input, { keepLeadingZeros: true })).toBe(expected);
+        },
+      );
 
       it("uses a single '0' when the body is only zeros and zeros are stripped", () => {
         expect(cleanRut("00.000.000-0")).toBe("0");
@@ -49,9 +52,12 @@ describe("clean", () => {
       it.each([
         ["", ""],
         ["   ", ""],
-      ])("returns empty string for empty or whitespace-only: %j -> %j", (input, expected) => {
-        expect(cleanRut(input)).toBe(expected);
-      });
+      ])(
+        "returns empty string for empty or whitespace-only: %j -> %j",
+        (input, expected) => {
+          expect(cleanRut(input)).toBe(expected);
+        },
+      );
 
       it("returns empty string for non-string values (runtime guard)", () => {
         expect(cleanRut(null as unknown as string)).toBe("");
@@ -148,14 +154,12 @@ describe("clean", () => {
     });
 
     describe("invalid input", () => {
-      it.each([
-        "",
-        "1",
-        "   ",
-        "abc",
-      ])("returns empty string for %j", (input) => {
-        expect(padRut(input)).toBe("");
-      });
+      it.each(["", "1", "   ", "abc"])(
+        "returns empty string for %j",
+        (input) => {
+          expect(padRut(input)).toBe("");
+        },
+      );
 
       it("returns empty string for non-string input (runtime guard)", () => {
         expect(padRut(null as unknown as string)).toBe("");

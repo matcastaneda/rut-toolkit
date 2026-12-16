@@ -1,6 +1,6 @@
 # @rut-toolkit/tsconfig
 
-Shared TypeScript configurations for the `rut-toolkit` monorepo. 
+Shared TypeScript configurations for the `rut-toolkit` monorepo.
 
 These configs are strictly typed, ESM-first, and optimized for modern bundlers (for example **tsdown**) and frameworks (Next.js).
 
@@ -8,15 +8,15 @@ This package declares a **peer dependency** on **TypeScript `>=5.0.0`** (see `pa
 
 ## Configs
 
-| Configuration | Extends | Use Case |
-| :--- | :--- | :--- |
-| `base.json` | — | Pure TypeScript packages / Core logic (No DOM). |
-| `react.json` | `base.json` | React component libraries (e.g., UI packages). |
+| Configuration | Extends     | Use Case                                              |
+| :------------ | :---------- | :---------------------------------------------------- |
+| `base.json`   | —           | Pure TypeScript packages / Core logic (No DOM).       |
+| `react.json`  | `base.json` | React component libraries (e.g., UI packages).        |
 | `nextjs.json` | `base.json` | Next.js applications (App Router, Server Components). |
 
 ## Usage
 
-To use a configuration in a workspace package, simply extend the relevant JSON file. 
+To use a configuration in a workspace package, simply extend the relevant JSON file.
 
 You must also define your `include` and any package-specific compiler options.
 

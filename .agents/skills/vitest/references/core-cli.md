@@ -1,4 +1,5 @@
 ---
+
 name: vitest-cli
 description: Command line interface commands and options
 ---
@@ -146,6 +147,7 @@ vitest --merge-reports --reporter=junit
 ## Watch Mode Keyboard Shortcuts
 
 In watch mode, press:
+
 - `a` - Run all tests
 - `f` - Run only failed tests
 - `u` - Update snapshots
