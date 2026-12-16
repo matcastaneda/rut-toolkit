@@ -13,10 +13,10 @@ These presets are designed to provide zero-config, highly optimized builds for o
 
 ## 🛠️ Presets
 
-| Preset | Output | Description |
-| :--- | :--- | :--- |
-| `libraryPreset` | ESM | Standard pure TypeScript packages (e.g., core logic, Zod schemas). |
-| `reactLibraryPreset` | ESM | Extends `libraryPreset` with `platform: "neutral"` and externalized `react` / `react-dom` (for React-oriented libraries). |
+| Preset               | Output | Description                                                                                                               |
+| :------------------- | :----- | :------------------------------------------------------------------------------------------------------------------------ |
+| `libraryPreset`      | ESM    | Standard pure TypeScript packages (e.g., core logic, Zod schemas).                                                        |
+| `reactLibraryPreset` | ESM    | Extends `libraryPreset` with `platform: "neutral"` and externalized `react` / `react-dom` (for React-oriented libraries). |
 
 ## 🚀 Usage
 

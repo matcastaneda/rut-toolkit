@@ -25,15 +25,16 @@ describe("i18n", () => {
       expect(esKeys).toHaveLength(RUT_ERROR_CODES.length);
     });
 
-    it.each(
-      LOCALES,
-    )("locale %s has a non-empty string for every official code", (locale) => {
-      for (const code of RUT_ERROR_CODES) {
-        const msg = RUT_ERROR_MESSAGES[locale][code];
-        expect(typeof msg).toBe("string");
-        expect(msg.length).toBeGreaterThan(0);
-      }
-    });
+    it.each(LOCALES)(
+      "locale %s has a non-empty string for every official code",
+      (locale) => {
+        for (const code of RUT_ERROR_CODES) {
+          const msg = RUT_ERROR_MESSAGES[locale][code];
+          expect(typeof msg).toBe("string");
+          expect(msg.length).toBeGreaterThan(0);
+        }
+      },
+    );
 
     it.each(RUT_ERROR_CODES)("es and en strings differ for %s", (code) => {
       expect(RUT_ERROR_MESSAGES.es[code]).not.toBe(RUT_ERROR_MESSAGES.en[code]);
@@ -42,19 +43,21 @@ describe("i18n", () => {
 
   describe("getRutErrorMessage()", () => {
     describe("resolved messages", () => {
-      it.each(
-        RUT_ERROR_CODES,
-      )("matches RUT_ERROR_MESSAGES.es[%s] by default", (code) => {
-        expect(getRutErrorMessage(code)).toBe(RUT_ERROR_MESSAGES.es[code]);
-      });
+      it.each(RUT_ERROR_CODES)(
+        "matches RUT_ERROR_MESSAGES.es[%s] by default",
+        (code) => {
+          expect(getRutErrorMessage(code)).toBe(RUT_ERROR_MESSAGES.es[code]);
+        },
+      );
 
-      it.each(
-        RUT_ERROR_CODES,
-      )("matches RUT_ERROR_MESSAGES.en[%s] when locale is en", (code) => {
-        expect(getRutErrorMessage(code, "en")).toBe(
-          RUT_ERROR_MESSAGES.en[code],
-        );
-      });
+      it.each(RUT_ERROR_CODES)(
+        "matches RUT_ERROR_MESSAGES.en[%s] when locale is en",
+        (code) => {
+          expect(getRutErrorMessage(code, "en")).toBe(
+            RUT_ERROR_MESSAGES.en[code],
+          );
+        },
+      );
     });
 
     describe("fallback mechanisms (runtime safety)", () => {

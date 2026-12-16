@@ -30,7 +30,7 @@ bun add @rut-toolkit/zod @rut-toolkit/core zod
 ```
 
 > [!IMPORTANT]
-> **Peer dependencies:** [`zod` v4](https://zod.dev) (`^4.0.0`) and [`@rut-toolkit/core`](https://www.npmjs.com/package/@rut-toolkit/core) (see `peerDependencies` in this package’s `package.json` for the supported range). Install them alongside `@rut-toolkit/zod` — they are not bundled.
+> **Peer dependencies:** [`zod` v4](https://zod.dev) (`^4.6.7`) and [`@rut-toolkit/core`](https://www.npmjs.com/package/@rut-toolkit/core) (see `peerDependencies` in this package’s `package.json` for the supported range). Install them alongside `@rut-toolkit/zod` — they are not bundled.
 
 ## 🚀 Quick Start
 
@@ -54,8 +54,8 @@ console.log(data.rut); // "12345678-5"
 ```ts
 import { rutCleanSchema, rutFormattedSchema } from "@rut-toolkit/zod";
 
-rutCleanSchema.parse("12.345.678-5");     // "123456785"    (DB/storage)
-rutFormattedSchema.parse("123456785");     // "12.345.678-5" (UI/display)
+rutCleanSchema.parse("12.345.678-5"); // "123456785"    (DB/storage)
+rutFormattedSchema.parse("123456785"); // "12.345.678-5" (UI/display)
 ```
 
 ### Custom Schema
@@ -104,14 +104,14 @@ noTrimSchema.safeParse(" 12.345.678-5 "); // fails — whitespace is not strippe
 
 ## 📦 Exports
 
-| Export | Type | Description |
-| :--- | :--- | :--- |
-| `createRutSchema` | Function | Factory to build customized schemas with format, locale, and message overrides. |
-| `rutSchema` | ZodSchema | Default schema — compact output: `"12345678-5"`. |
-| `rutCleanSchema` | ZodSchema | Storage schema — raw digits only: `"123456785"`. |
-| `rutFormattedSchema` | ZodSchema | Display schema — dotted format: `"12.345.678-5"`. |
+| Export                | Type      | Description                                                                               |
+| :-------------------- | :-------- | :---------------------------------------------------------------------------------------- |
+| `createRutSchema`     | Function  | Factory to build customized schemas with format, locale, and message overrides.           |
+| `rutSchema`           | ZodSchema | Default schema — compact output: `"12345678-5"`.                                          |
+| `rutCleanSchema`      | ZodSchema | Storage schema — raw digits only: `"123456785"`.                                          |
+| `rutFormattedSchema`  | ZodSchema | Display schema — dotted format: `"12.345.678-5"`.                                         |
 | `ZodRutSchemaOptions` | Interface | Configuration for `createRutSchema` (format, locale, messages, trim, rejectPlaceholders). |
-| `ZodRutIssueParams` | Interface | Shape of `issue.params` on custom Zod issues (`rutErrorCode`, `rutErrorMeta`). |
+| `ZodRutIssueParams`   | Interface | Shape of `issue.params` on custom Zod issues (`rutErrorCode`, `rutErrorMeta`).            |
 
 ## 📖 Documentation
 

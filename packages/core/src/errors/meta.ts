@@ -3,12 +3,7 @@
  * Used to group errors by their source or severity.
  */
 export type RutErrorCategory =
-  | "input"
-  | "parse"
-  | "validation"
-  | "business"
-  | "barcode"
-  | "system";
+  "input" | "parse" | "validation" | "business" | "barcode" | "system";
 
 /**
  * Severities of errors emitted by {@link RutError}.

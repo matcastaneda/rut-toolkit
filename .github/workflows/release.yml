@@ -10,9 +10,9 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  id-token: write 
-  contents: write 
-  pull-requests: write 
+  id-token: write
+  contents: write
+  pull-requests: write
 
 jobs:
   release:
@@ -22,17 +22,17 @@ jobs:
     steps:
       - name: 📦 Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with: 
+        with:
           fetch-depth: 0
 
       - name: 🔧 Setup Environment
         uses: ./.github/actions/setup-environment
         with:
           registry-url: "https://registry.npmjs.org"
-      
+
       - name: 🏗️ Build packages
         run: pnpm build
-      
+
       - name: 🦋 Create Release PR or Publish
         id: changesets
         uses: changesets/action@6a0a831ff30acef54f2c6aa1cbbc1096b066edaf # v1.7.0

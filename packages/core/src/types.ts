@@ -12,16 +12,4 @@ export type ValidRut = string & { readonly [__brand]: "ValidRut" };
  * Empty string is allowed for incomplete/invalid splits.
  */
 export type RutDv =
-  | "0"
-  | "1"
-  | "2"
-  | "3"
-  | "4"
-  | "5"
-  | "6"
-  | "7"
-  | "8"
-  | "9"
-  | "K"
-  | "k"
-  | "";
+  "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "K" | "k" | "";

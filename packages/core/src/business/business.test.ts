@@ -80,13 +80,12 @@ describe("business", () => {
 
   describe("isProvisionalRut", () => {
     describe("IPE/IPA band [100_000_000, 199_999_999]", () => {
-      it.each([
-        "100.200.300-0",
-        "199999999-0",
-        "100000000-0",
-      ])("%j -> true", (rut) => {
-        expect(isProvisionalRut(rut)).toBe(true);
-      });
+      it.each(["100.200.300-0", "199999999-0", "100000000-0"])(
+        "%j -> true",
+        (rut) => {
+          expect(isProvisionalRut(rut)).toBe(true);
+        },
+      );
     });
 
     describe("SII foreign-investor band [48_000_000, 49_999_999]", () => {

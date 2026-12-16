@@ -29,7 +29,7 @@ jobs:
           ignoreLabels: |
             bot
             ignore-semantic-pull-request
-          subjectPattern: ^(?![A-Z]).+$ 
+          subjectPattern: ^(?![A-Z]).+$
           subjectPatternError: |
             The subject "{subject}" found in the pull request title "{title}" is invalid.
             We require the subject to be completely in lowercase (e.g., "fix: resolve validation bug" instead of "fix: Resolve validation bug").

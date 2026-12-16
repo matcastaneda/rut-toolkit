@@ -88,11 +88,12 @@ describe("RutError", () => {
       expect(error.meta.httpStatus).toBe(500);
     });
 
-    it.each(
-      ALL_CODES,
-    )(".meta for %s is the exact same object as RUT_ERROR_META[code]", (code) => {
-      expect(new RutError(code).meta).toBe(RUT_ERROR_META[code]);
-    });
+    it.each(ALL_CODES)(
+      ".meta for %s is the exact same object as RUT_ERROR_META[code]",
+      (code) => {
+        expect(new RutError(code).meta).toBe(RUT_ERROR_META[code]);
+      },
+    );
   });
 
   describe("error chaining (cause)", () => {

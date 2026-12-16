@@ -18,15 +18,16 @@ describe("RUT_ERROR_META", () => {
   });
 
   describe("shape", () => {
-    it.each(
-      RUT_ERROR_CODES,
-    )("%s entry has category, severity, and httpStatus", (code) => {
-      const meta = RUT_ERROR_META[code];
+    it.each(RUT_ERROR_CODES)(
+      "%s entry has category, severity, and httpStatus",
+      (code) => {
+        const meta = RUT_ERROR_META[code];
 
-      expect(typeof meta.category).toBe("string");
-      expect(typeof meta.severity).toBe("string");
-      expect(typeof meta.httpStatus).toBe("number");
-    });
+        expect(typeof meta.category).toBe("string");
+        expect(typeof meta.severity).toBe("string");
+        expect(typeof meta.httpStatus).toBe("number");
+      },
+    );
   });
 
   describe("category values", () => {
@@ -103,13 +104,14 @@ describe("RUT_ERROR_META", () => {
       expect(RUT_ERROR_META[code].httpStatus).toBe(status);
     });
 
-    it.each(
-      RUT_ERROR_CODES,
-    )("%s httpStatus is one of 400 | 403 | 422 | 500", (code) => {
-      expect(ALLOWED_HTTP_STATUSES.has(RUT_ERROR_META[code].httpStatus)).toBe(
-        true,
-      );
-    });
+    it.each(RUT_ERROR_CODES)(
+      "%s httpStatus is one of 400 | 403 | 422 | 500",
+      (code) => {
+        expect(ALLOWED_HTTP_STATUSES.has(RUT_ERROR_META[code].httpStatus)).toBe(
+          true,
+        );
+      },
+    );
   });
 
   describe("immutability", () => {

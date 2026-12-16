@@ -70,4 +70,5 @@ For minor fixes (typos, broken links, formatting), you may skip the issue requir
 - [ ] **AI/LLM Policy**: If I used AI assistance, I have tested and executed the code locally (no "vibe-coding")
 
 ---
-*By submitting this PR, I agree that my contributions will be licensed under the project's MIT License.*
+
+_By submitting this PR, I agree that my contributions will be licensed under the project's MIT License._

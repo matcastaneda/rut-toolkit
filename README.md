@@ -8,10 +8,10 @@ Validate, format, clean, mask, and parse barcodes from Chilean national IDs — 
 
 ## 📦 Packages
 
-| Package | Version | Description |
-| :--- | :--- | :--- |
+| Package                                | Version                                                                                                   | Description                                                                                             |
+| :------------------------------------- | :-------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
 | [`@rut-toolkit/core`](./packages/core) | [![npm](https://img.shields.io/npm/v/@rut-toolkit/core)](https://www.npmjs.com/package/@rut-toolkit/core) | Core utilities: validation, formatting, cleaning, masking, barcode parsing, business rules, and errors. |
-| [`@rut-toolkit/zod`](./packages/zod) | [![npm](https://img.shields.io/npm/v/@rut-toolkit/zod)](https://www.npmjs.com/package/@rut-toolkit/zod) | Zod v4 schemas with automatic formatting, i18n error messages, and typed custom issues. |
+| [`@rut-toolkit/zod`](./packages/zod)   | [![npm](https://img.shields.io/npm/v/@rut-toolkit/zod)](https://www.npmjs.com/package/@rut-toolkit/zod)   | Zod v4 schemas with automatic formatting, i18n error messages, and typed custom issues.                 |
 
 ## 🚀 Quick Start
 
@@ -55,7 +55,7 @@ rut-toolkit/
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) **18+** (see `engines` in the root `package.json`). CI uses the version in [`.node-version`](.node-version).
+- [Node.js](https://nodejs.org/) **22+** (see `engines` in the root `package.json`). CI uses the version in [`.node-version`](.node-version).
 - [pnpm](https://pnpm.io/) **10+** (see `packageManager` in the root `package.json`).
 
 ### Setup
@@ -68,23 +68,23 @@ pnpm install
 
 ### Commands
 
-| Command | Description |
-| :--- | :--- |
-| `pnpm dev` | Run package `dev` scripts via Turbo |
-| `pnpm build` | Build all packages with tsdown (via Turbo) |
+| Command                         | Description                                                  |
+| :------------------------------ | :----------------------------------------------------------- |
+| `pnpm dev`                      | Run package `dev` scripts via Turbo                          |
+| `pnpm build`                    | Build all packages with tsdown (via Turbo)                   |
 | `pnpm clean` / `pnpm clean:all` | Clean build outputs; `clean:all` also removes `node_modules` |
-| `pnpm test` | Run Vitest for all packages (via Turbo) |
-| `pnpm test:coverage` | Same as tests with V8 coverage (matches CI) |
-| `pnpm typecheck` | Type-check all packages with `tsc` (via Turbo) |
-| `pnpm lint` | Lint with Biome (warnings fail the run) |
-| `pnpm lint:fix` | Lint with Biome and apply fixes |
-| `pnpm format` | Format with Biome |
-| `pnpm lint:packages` | Validate packages with Publint (after build) |
-| `pnpm lint:types` | Check export types with ATTW (after build) |
-| `pnpm lint:dependencies` | Detect unused deps with Knip |
-| `pnpm lint:spell` | Spell check with CSpell |
-| `pnpm size` | Run size-limit per package (after build) |
-| `pnpm size:json` | Write per-package `.size-report.json` (used in CI) |
+| `pnpm test`                     | Run Vitest for all packages (via Turbo)                      |
+| `pnpm test:coverage`            | Same as tests with V8 coverage (matches CI)                  |
+| `pnpm typecheck`                | Type-check all packages with `tsc` (via Turbo)               |
+| `pnpm lint`                     | Lint with Biome (warnings fail the run)                      |
+| `pnpm lint:fix`                 | Lint with Biome and apply fixes                              |
+| `pnpm format`                   | Format with Biome                                            |
+| `pnpm lint:packages`            | Validate packages with Publint (after build)                 |
+| `pnpm lint:types`               | Check export types with ATTW (after build)                   |
+| `pnpm lint:dependencies`        | Detect unused deps with Knip                                 |
+| `pnpm lint:spell`               | Spell check with CSpell                                      |
+| `pnpm size`                     | Run size-limit per package (after build)                     |
+| `pnpm size:json`                | Write per-package `.size-report.json` (used in CI)           |
 
 ### Filtering
 
