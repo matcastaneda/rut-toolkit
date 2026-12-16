@@ -5,6 +5,7 @@
     { "repo": "matcastaneda/rut-toolkit" }
   ],
   "commit": false,
+  "format": false,
   "fixed": [["@rut-toolkit/core", "@rut-toolkit/zod"]],
   "linked": [],
   "access": "public",
