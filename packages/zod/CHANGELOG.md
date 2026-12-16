@@ -1,5 +1,16 @@
 # @rut-toolkit/zod
 
+## 0.2.0
+
+### Minor Changes
+
+- [#51](https://github.com/matcastaneda/rut-toolkit/pull/51) [`76c6af2`](https://github.com/matcastaneda/rut-toolkit/commit/76c6af26136f53b42c4f30a96fe13e35a11812c5) Thanks [@matcastaneda](https://github.com/matcastaneda)! - Require Zod ^4.6.7 as the peer dependency for `@rut-toolkit/zod`.
+
+### Patch Changes
+
+- Updated dependencies [[`76c6af2`](https://github.com/matcastaneda/rut-toolkit/commit/76c6af26136f53b42c4f30a96fe13e35a11812c5)]:
+  - @rut-toolkit/core@0.2.0
+
 ## 0.1.5
 
 ### Patch Changes
