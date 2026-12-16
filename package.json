@@ -23,7 +23,7 @@
     "size:json": "turbo size:json --filter=./packages/*",
     "changeset": "changeset",
     "ci:version": "changeset version",
-    "ci:release": "changeset publish --access public",
+    "ci:release": "changeset publish",
     "prepare": "husky"
   },
   "engines": {
