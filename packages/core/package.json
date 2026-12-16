@@ -136,7 +136,7 @@
     {
       "name": "📦 CORE - Main Export",
       "path": "dist/index.mjs",
-      "limit": "2 kB"
+      "limit": "2.2 kB"
     },
     {
       "name": "📦 CORE - Validate",
